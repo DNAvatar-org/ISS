@@ -1,6 +1,7 @@
 // File: js/url.js
 // Desc: Paramètres d'URL : ?sat=ISS&vue=avant&focale=58&date=30.07.21&heure=22:20:46 (satellite, visée, focale, date et heure UT) ; avis si mal formés ; l'URL suit la vue.
-// Version 1.18.0
+// Version 1.19.0
+// - v1.19.0: marqueLune=0 (lune.js).
 // - v1.18.0: cam= : latitude sans butée (au-delà de ±90°, vue passée par-dessus un pôle) ; plus de zoom dans le titre de Temps.
 // - v1.17.0: ?provenance remplacée par des drapeaux indépendants (noISS_mode, fenetresHote, zoomEnchaine, vueBiais, atmGrossie,
 //   horizonVertical, vitesse) : la page ne sait pas qui l'ouvre. L'historique est dans git.
@@ -49,6 +50,7 @@
            plus près que son altitude (horizon sous le Soleil), et retour à la vue Terre quand on élargit le champ de l'ISS
            au-delà de celui de la vue Terre. 0 : chaque vue garde son zoom, on en change par les boutons. 
    pays  : false (true par défaut) : pas de pays ni de case « Pays et coordonnées » (une Terre d'avant les frontières).
+   marqueLune : 0 : pas d'anneau autour de la Lune (lune.js ; il la signale de loin) — un décor sans repère.
    zen   : présent (sans valeur), démarre en plein écran : fenêtres, crédits et signature masqués, comme le bouton ⛶ ;
            un toucher bref ou le bouton les remet. Pour une page embarquée (iframe), où le vrai plein écran exige un geste.
    Date + heure = un instant précis : la simulation démarre en pause. Les autres paramètres ne mettent pas en pause.

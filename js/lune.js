@@ -1,7 +1,8 @@
 // File: js/lune.js
 // Desc: Lune : sphère à la direction calculée pour la date, carte réelle (lune.jpg), éclairée par le Soleil (phase), face visible vers la Terre.
-// Version 1.0.0
-// Date: [October 05, 2026]
+// Version 1.1.0
+// - v1.1.0: ?marqueLune=0 : sans l'anneau qui signale la Lune de loin (un décor : les Ballets de Gurdjieff)
+// Date: [November 19, 2026]
 // Copyright 2026 DNAvatar.org - Arnaud Maignan
 // Licensed under Apache License 2.0 with Commons Clause. See LICENSE.
 
@@ -53,6 +54,7 @@ function creerLune(texture){
   const cx = cv.getContext('2d'); cx.strokeStyle = '#d8dde6'; cx.lineWidth = 3; cx.beginPath(); cx.arc(32, 32, 26, 0, 2*Math.PI); cx.stroke();
   LUNE.marque = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv), sizeAttenuation:false, depthTest:false, transparent:true}));
   LUNE.marque.scale.setScalar(0.035); LUNE.marque.renderOrder = 10;
+  LUNE.avecMarque = URL_P.get('marqueLune') !== '0';    // ?marqueLune=0 : jamais d'anneau (url.js)
   scene.add(LUNE.marque);
 
   // orbite de la Lune : sa trajectoire réelle sur un mois sidéral autour de la date courante (distance variable 356–407 000 km,
@@ -92,7 +94,7 @@ function majLune(){
   LUNE.mesh.quaternion.setFromRotationMatrix(_lm.makeBasis(_lx, _ly, _lz));
 
   const iss = ETAT.vue === 'iss', lune = !iss && VUE_EXT.mode === 'lune';
-  LUNE.marque.visible = !iss; LUNE.marque.position.copy(LUNE.mesh.position);
+  LUNE.marque.visible = !iss && LUNE.avecMarque; LUNE.marque.position.copy(LUNE.mesh.position);
   LUNE.orbite.visible = lune;
   if(lune) majOrbiteLune();
 }

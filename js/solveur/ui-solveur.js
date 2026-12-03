@@ -1,7 +1,7 @@
 // File: js/solveur/ui-solveur.js
 // Desc: « Check Photo » : une photo prise depuis l'ISS (bouton ou glisser-déposer) → visée, focale, heure ; appliquées à la vue.
-// Version 1.8.0
-// Date: [October 29, 2026]
+// Version 1.8.1
+// Date: [December 03, 2026]
 // Copyright 2026 DNAvatar.org - Arnaud Maignan
 // Licensed under Apache License 2.0 with Commons Clause. See LICENSE.
 
@@ -20,10 +20,17 @@ function creerSolveur(){
   creerCatalogue();
   creerTraceLimbe();                                                   // limbe vérifié ou tracé à la main
   $('fPhoto').onchange = e => { if(e.target.files[0]){ ecrirePhotoURL(null); analyserPhoto(e.target.files[0]); } e.target.value = ''; };
-  addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('depot'); });
+  // Seul un fichier venu du système (Finder…) est un dépôt : une image ou un texte tiré d'une page (la page CO2 qui
+  // embarque l'ISS) porte du text/html et passe sans rien faire. Un glisser fini sans drop ni dragleave (Échap, lâché
+  // ailleurs) laisserait le cadre : le premier mouvement de souris hors glisser l'efface.
+  const depotFichier = e => e.dataTransfer.types.includes('Files') && !e.dataTransfer.types.includes('text/html');
+  addEventListener('dragover', e => { if(!depotFichier(e)) return; e.preventDefault(); document.body.classList.add('depot'); });
   addEventListener('dragleave', e => { if(!e.relatedTarget) document.body.classList.remove('depot'); });
+  addEventListener('pointermove', () => document.body.classList.remove('depot'));
   addEventListener('drop', e => {
-    e.preventDefault(); document.body.classList.remove('depot');
+    document.body.classList.remove('depot');
+    if(!depotFichier(e)) return;
+    e.preventDefault();
     const f = [...e.dataTransfer.files].find(x => x.type.startsWith('image/'));
     if(f){ ecrirePhotoURL(null); analyserPhoto(f); }
   });

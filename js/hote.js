@@ -30,7 +30,7 @@
 
 /* xTerre : abscisse du centre de la Terre à l'écran [px] — le milieu de l'image, ou la place que la page hôte demande à
    gauche de la Terre (message iss:marges, url.js) : plus à gauche ou plus à droite que le milieu. */
-const HOTE = {cx:NaN, cy:NaN, r:NaN, soleil:NaN, vue:null, vueVitesse:null, xTerre:() => canvas.clientWidth/2, yTerre:() => canvas.clientHeight/2,
+const HOTE = {cx:NaN, cy:NaN, r:NaN, soleil:NaN, vue:null, vueVitesse:null, vitesseTerre:1000, xTerre:() => canvas.clientWidth/2, yTerre:() => canvas.clientHeight/2,
               centre:new THREE.Vector3(), oeil:new THREE.Vector3(), sol:new THREE.Vector3(), dort:false};
 
 /* Message générique de la page hôte { type: 'iss:dormir', oui } : endormie, la boucle (main.js) ne dessine plus — le canevas
@@ -213,8 +213,8 @@ function majHote(){
   suivreVisee();
   if(!URL_P.has('onglet')) return;
   if(ETAT.zoomEnchaine) decalerTerre();            // le point d'horizon fixe suit le zoom
-  // mode bilan radiatif : à chaque changement de vue, sa vitesse — ×1000 vue Terre (et Terre–Lune), ×10 caméra de l'ISS
-  if(ETAT.zoomEnchaine && ETAT.vue !== HOTE.vueVitesse){ HOTE.vueVitesse = ETAT.vue; ETAT.vitesse = ETAT.vue === 'iss' ? 10 : 1000; }
+  // mode bilan radiatif : à chaque changement de vue, sa vitesse — ?vitesse (×1000 sans) vue Terre et Terre–Lune, ×10 caméra de l'ISS
+  if(ETAT.zoomEnchaine && ETAT.vue !== HOTE.vueVitesse){ HOTE.vueVitesse = ETAT.vue; ETAT.vitesse = ETAT.vue === 'iss' ? 10 : HOTE.vitesseTerre; }
   const cam = ETAT.vue === 'iss' ? camIss : camExt;
   const w = canvas.clientWidth, h = canvas.clientHeight;
   HOTE.centre.set(0, 0, 0).project(cam);

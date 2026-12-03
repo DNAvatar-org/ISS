@@ -1,6 +1,7 @@
 // File: js/url.js
 // Desc: Paramètres d'URL : ?sat=ISS&vue=avant&focale=58&date=30.07.21&heure=22:20:46 (satellite, visée, focale, date et heure UT) ; avis si mal formés ; l'URL suit la vue.
-// Version 1.19.0
+// Version 1.20.0
+// - v1.20.0: temps=0 (sans la fenêtre Temps), satellites=0 (satellites.js) ; vitesse= tient aussi en vue Terre de zoomEnchaine.
 // - v1.19.0: marqueLune=0 (lune.js).
 // - v1.18.0: cam= : latitude sans butée (au-delà de ±90°, vue passée par-dessus un pôle) ; plus de zoom dans le titre de Temps.
 // - v1.17.0: ?provenance remplacée par des drapeaux indépendants (noISS_mode, fenetresHote, zoomEnchaine, vueBiais, atmGrossie,
@@ -45,11 +46,13 @@
            décale vers la droite, hote.js ; fenetres : leur bord gauche et le haut de Temps).
    zoomEnchaine : point d'horizon fixe à l'écran, vitesse selon la vue (hote.js) ; vueBiais : vue Terre éclairée de biais (un bord de
            nuit) ; atmGrossie : atmosphère grossie au dessin ; horizonVertical : caméra de l'ISS tournée d'un quart de tour ;
-           vitesse : facteur de vitesse au départ (ex. 1000).
+           vitesse : facteur de vitesse au départ (ex. 1000) ; avec zoomEnchaine, celle des vues Terre et Terre–Lune.
    vuesAuZoom : présent (ou 1) : le niveau de zoom choisit la vue — Terre–Lune au large (en deçà de ×0,2), Terre, caméra de l'ISS
            plus près que son altitude (horizon sous le Soleil), et retour à la vue Terre quand on élargit le champ de l'ISS
            au-delà de celui de la vue Terre. 0 : chaque vue garde son zoom, on en change par les boutons. 
    pays  : false (true par défaut) : pas de pays ni de case « Pays et coordonnées » (une Terre d'avant les frontières).
+   temps : 0 : pas de fenêtre Temps (l'heure avance seule, à la vitesse donnée).
+   satellites : 0 : ni satellites ni anneaux d'orbite dans la scène (satellites.js) ; la caméra de l'observateur reste.
    marqueLune : 0 : pas d'anneau autour de la Lune (lune.js ; il la signale de loin) — un décor sans repère.
    zen   : présent (sans valeur), démarre en plein écran : fenêtres, crédits et signature masqués, comme le bouton ⛶ ;
            un toucher bref ou le bouton les remet. Pour une page embarquée (iframe), où le vrai plein écran exige un geste.
@@ -222,7 +225,7 @@ function appliquerModesURL(){
   const noISS = drapeauURL('noISS_mode', avis), fenetresHote = drapeauURL('fenetresHote', avis);
   if(URL_P.has('vitesse')){
     const x = parseFloat(URL_P.get('vitesse'));
-    if(x > 0){ ETAT.vitesse = x; ETAT.pause = false; }
+    if(x > 0){ ETAT.vitesse = x; HOTE.vitesseTerre = x; ETAT.pause = false; }
     else avis.push('Vitesse illisible : vitesse=' + URL_P.get('vitesse') + ' (facteur > 0, ex. vitesse=1000).');
   }
   if(drapeauURL('vueBiais', avis)) vueEclaireeDeBiais();           // le Soleil un peu derrière la Terre : un bord de nuit (cameras.js)
@@ -231,6 +234,7 @@ function appliquerModesURL(){
   if(drapeauURL('atmGrossie', avis)){ ATM_AFFICHAGE.epaisseur = 4; ATM_AFFICHAGE.expo = 3; }   // vue de l'espace : la bande bleue du limbe se voit (terre.js)
   if(noISS) appliquerNoISSModeURL();
   if(fenetresHote) appliquerFenetresHoteURL();
+  document.body.classList.toggle('sans-temps', URL_P.get('temps') === '0');   // css : #hud masqué
   return avis;
 }
 

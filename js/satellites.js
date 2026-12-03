@@ -1,7 +1,7 @@
 // File: js/satellites.js
 // Desc: Satellites : registre, orbite de chacun (plan, position, orientation), anneaux, satellite observateur (OBS).
-// Version 1.1.0
-// Date: [October 07, 2026]
+// Version 1.2.0 — ?satellites=0 : ni modèles, ni marques, ni anneaux (main.js).
+// Date: [December 03, 2026]
 // Copyright 2026 DNAvatar.org - Arnaud Maignan
 // Licensed under Apache License 2.0 with Commons Clause. See LICENSE.
 
@@ -15,6 +15,7 @@
    pos = r·(cos θ, 0, −sin θ).
    Le repère local d'un satellite est celui de l'ISS : +X zénith, +Y normale orbitale, −Z sens du vol. */
 const SATS = [];
+const AFFICHER_SATS = new URLSearchParams(location.search).get('satellites') !== '0';   // ?satellites=0 : aucun dans la scène (url.js)
 let OBS = null;                  // satellite observateur : la caméra embarquée est dedans (le premier enregistré au départ)
 
 // Régression du nœud due à l'aplatissement de la Terre (J2) : −9,964°/jour·(Re/a)^3,5·cos i

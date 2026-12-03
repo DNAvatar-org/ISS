@@ -59,8 +59,8 @@ function majScene(){
   const iss = ETAT.vue === 'iss', m = ETAT.montrer;
   for(const sat of SATS){
     const dedans = iss && sat === OBS;             // caméra à l'intérieur : pas de modèle devant l'objectif
-    sat.modele.visible = !dedans; sat.marque.visible = !dedans;
-    sat.anneau.visible = m.orbite;
+    sat.modele.visible = !dedans && AFFICHER_SATS; sat.marque.visible = !dedans && AFFICHER_SATS;
+    sat.anneau.visible = m.orbite && AFFICHER_SATS;
   }
   TERRE.trace.visible = m.trace;
   TERRE.cones.visible = ETAT.vue === 'ext' && VUE_EXT.mode === 'terre';   // cônes d'axe : vue Terre

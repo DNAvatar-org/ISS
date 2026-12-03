@@ -467,6 +467,7 @@ body.noISS-mode #panel{display:none}
 /* par-dessus tout (la page hôte troue son organigramme à leur place, iss:fenetres) ; dépliées, un fond sombre opaque : lisibles
    sur la Terre et les étoiles */
 body.fenetres-hote #hud,body.fenetres-hote #panel{z-index:50}
+body.sans-temps #hud{display:none}   /* ?temps=0 (url.js) */
 body.fenetres-hote #hud:not(.plie),body.fenetres-hote #panel:not(.plie){background:rgba(8,10,16,.94)}
 /* titres de Temps et Point de vue dans la police des titres de fenêtres de l'hôte (04B_03 italique, CO2 index-shell.css) ;
    la police du site : /fonts en ligne, /dnavatar/fonts en local (serveur sur site/) */
